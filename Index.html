@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    /* ==========================================
+       THEME 1: NORDIC FROSTED GLASS (DEFAULT)
+       ========================================== */
+    :root, [data-theme="nordic"] {
+      --bg: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 55%, #e2e8f0 100%);
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(37, 99, 235, 0.25);
+      --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --title-grad: linear-gradient(135deg, #0f172a 30%, #2563eb 100%);
+      --title-border: rgba(37, 99, 235, 0.2);
+      --badge-bg: rgba(37, 99, 235, 0.08);
+      --badge-text: #1d4ed8;
+      --badge-border: rgba(37, 99, 235, 0.2);
+      --tab-bg: rgba(15, 23, 42, 0.05);
+      --tab-text: #475569;
+      --tab-active-bg: #2563eb;
+      --tab-active-border: #2563eb;
+      --tab-active-text: #ffffff;
+      --tab-active-glow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      --input-bg: rgba(255, 255, 255, 0.95);
+      --input-border: #cbd5e1;
+      --input-text: #0f172a;
+      --focus-border: #2563eb;
+      --focus-glow: rgba(37, 99, 235, 0.2);
+      --accent: #2563eb;
+      --btn-grad: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      --btn-glow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      --surface-subtle: rgba(15, 23, 42, 0.04);
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --success-bg: rgba(37, 99, 235, 0.12);
+      --success-border: #2563eb;
+      --success-text: #1e3a8a;
+      --success-table-bg: #ffffff;
+      --success-th-bg: #2563eb;
+      --success-th-text: #ffffff;
+      --success-mono: #1d4ed8;
+    }
+
+    /* ==========================================
+       THEME 2: OBSIDIAN DARK GLASSMORPHISM (BLUE)
+       ========================================== */
+    [data-theme="obsidian"] {
+      --bg: radial-gradient(circle at top left, #172554 0%, #0b0f19 55%, #060911 100%);
+      --card-bg: rgba(17, 24, 39, 0.76);
+      --card-border: rgba(99, 102, 241, 0.4);
+      --card-shadow: 0 0 28px rgba(59, 130, 246, 0.18), 0 12px 32px rgba(0, 0, 0, 0.65);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --title-grad: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
+      --title-border: rgba(99, 102, 241, 0.28);
+      --badge-bg: rgba(59, 130, 246, 0.12);
+      --badge-text: #93c5fd;
+      --badge-border: rgba(59, 130, 246, 0.25);
+      --tab-bg: rgba(255, 255, 255, 0.06);
+      --tab-text: #9ca3af;
+      --tab-active-bg: rgba(59, 130, 246, 0.22);
+      --tab-active-border: #3b82f6;
+      --tab-active-text: #bfdbfe;
+      --tab-active-glow: 0 0 14px rgba(59, 130, 246, 0.3);
+      --input-bg: rgba(11, 15, 25, 0.85);
+      --input-border: rgba(255, 255, 255, 0.16);
+      --input-text: #ffffff;
+      --focus-border: #3b82f6;
+      --focus-glow: rgba(59, 130, 246, 0.28);
+      --accent: #3b82f6;
+      --btn-grad: linear-gradient(135deg, #3b82f6 0%, #4338ca 100%);
+      --btn-glow: 0 4px 16px rgba(59, 130, 246, 0.4);
+      --surface-subtle: rgba(255, 255, 255, 0.05);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --success-bg: rgba(37, 99, 235, 0.18);
+      --success-border: #3b82f6;
+      --success-text: #dbeafe;
+      --success-table-bg: rgba(10, 15, 28, 0.92);
+      --success-th-bg: #1d4ed8;
+      --success-th-text: #ffffff;
+      --success-mono: #60a5fa;
+    }
+
+    /* ==========================================
+       THEME 3: RED CYBER TERMINAL
+       ========================================== */
+    [data-theme="crimson"] {
+      --bg: radial-gradient(circle at top right, #2a0a10 0%, #090607 55%, #050405 100%);
+      --card-bg: rgba(20, 14, 16, 0.78);
+      --card-border: rgba(239, 68, 68, 0.45);
+      --card-shadow: 0 0 28px rgba(239, 68, 68, 0.18), 0 12px 32px rgba(0, 0, 0, 0.65);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --title-grad: linear-gradient(135deg, #ffffff 30%, #fca5a5 100%);
+      --title-border: rgba(239, 68, 68, 0.28);
+      --badge-bg: rgba(239, 68, 68, 0.1);
+      --badge-text: #fca5a5;
+      --badge-border: rgba(239, 68, 68, 0.25);
+      --tab-bg: rgba(255, 255, 255, 0.06);
+      --tab-text: #9ca3af;
+      --tab-active-bg: rgba(239, 68, 68, 0.2);
+      --tab-active-border: #ef4444;
+      --tab-active-text: #fecaca;
+      --tab-active-glow: 0 0 14px rgba(239, 68, 68, 0.3);
+      --input-bg: rgba(10, 8, 9, 0.85);
+      --input-border: rgba(255, 255, 255, 0.16);
+      --input-text: #ffffff;
+      --focus-border: #ef4444;
+      --focus-glow: rgba(239, 68, 68, 0.28);
+      --accent: #ef4444;
+      --btn-grad: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      --btn-glow: 0 4px 16px rgba(239, 68, 68, 0.4);
+      --surface-subtle: rgba(255, 255, 255, 0.05);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --success-bg: rgba(220, 38, 38, 0.18);
+      --success-border: #ef4444;
+      --success-text: #fee2e2;
+      --success-table-bg: rgba(18, 8, 10, 0.92);
+      --success-th-bg: #b91c1c;
+      --success-th-text: #ffffff;
+      --success-mono: #f87171;
+    }
+
+    /* ==========================================
+       BASE COMPONENT STYLES
+       ========================================== */
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+    /* Page shell: the header and the user banner sit on the tinted page
+       background. One wrapper sets the shared width and page padding, so the
+       header, banner, tabs and form edges line up. */
+    .app {
+      width: min(1280px, 95vw);
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    /* Main card: starts at the tab bar and wraps the tabs and every panel.
+       It uses --card-bg, so the two dark themes still get their own glass
+       color (a hard #ffffff would break them). */
+    .container {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      transition: all 0.3s ease;
+    }
+    .tabs {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 8px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      background-color: var(--tab-bg);
+      color: var(--tab-text);
+      transition: all 0.2s ease;
+      text-align: center;
+      justify-content: center;
+    }
+    .tab-btn.active {
+      background-color: var(--tab-active-bg);
+      border-color: var(--tab-active-border);
+      color: var(--tab-active-text);
+      box-shadow: var(--tab-active-glow);
+    }
+    .form-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+    input[type="text"], select, textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--input-bg);
+      color: var(--input-text);
+      box-sizing: border-box;
+      transition: all 0.2s;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--focus-border);
+      box-shadow: 0 0 0 2px var(--focus-glow);
+    }
+    input.error, select.error, textarea.error { border-color: #d93025; }
+    input.error:focus, select.error:focus, textarea.error:focus {
+      box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15);
+    }
+    /* Item rows: one 40 px line per field, full cell width. */
+    #itemsTable tbody td input[type="text"] {
+      width: 100%;
+      height: 40px;
+    }
+    #itemsTable th.remove-col,
+    #itemsTable td.remove-col {
+      width: 40px;
+      text-align: center;
+    }
+    select option {
+      background-color: #111827;
+      color: #ffffff;
+    }
+    [data-theme="nordic"] select option {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+    th {
+      background-color: var(--surface-subtle);
+      color: var(--text-main);
+      text-align: left;
+      padding: 10px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .replacement-col { text-align: center; }
+    .replacement-col input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+    .old-code-input:disabled {
+      background-color: var(--surface-subtle);
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+    .old-code-input:disabled::placeholder { color: var(--text-muted); }
+    /* Buttons: standard compact row, content-width, 8 px radius. */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-add {
+      background-color: var(--surface-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-add:hover { background: var(--tab-bg); }
+    .btn-secondary {
+      background: var(--tab-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+    .btn-submit {
+      background: var(--btn-grad);
+      color: #ffffff;
+      box-shadow: var(--btn-glow);
+    }
+    .btn-submit:hover:not(:disabled) { filter: brightness(1.1); }
+    .btn-submit:disabled {
+      background: #6b7280;
+      box-shadow: none;
+    }
+    /* Square icon button for the item rows (never a text Remove button). */
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--tab-bg);
+      color: var(--text-muted);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-icon:hover { background: var(--surface-subtle); color: #d93025; }
+    .btn-icon svg { width: 20px; height: 20px; }
+    /* Bottom action bar: compact, left-aligned, primary first. */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .btn-group.plain {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: none;
+    }
+    .alert {
+      padding: 12px 15px;
+      border-radius: 5px;
+      margin-top: 16px;
+      display: none;
+      font-size: 14px;
+    }
+    .alert-error {
+      background-color: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .alert-success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+    .alert-success table {
+      background: var(--success-table-bg) !important;
+      color: var(--text-main);
+    }
+    .alert-success th {
+      background: var(--success-th-bg);
+      color: var(--success-th-text);
+    }
+    .mono {
+      font-family: monospace;
+      font-weight: bold;
+      font-size: 14px;
+      color: var(--success-mono);
+    }
+
+    /* ==========================================
+       APP HEADER (3-part v3: pill + title + controls)
+       ========================================== */
+    .app-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px 16px;
+      border-bottom: 1px solid var(--title-border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    /* Wide screens: 3 grid columns. The pill sits in col 1 (start), the title
+       in col 2 (center) and the theme controls in col 3 (end). Each item has
+       its own cell, so the title is centered and nothing overlaps. clamp()
+       sizes the title to the screen. */
+    .app-header h1 {
+      grid-column: 2;
+      justify-self: center;
+      min-width: 0;
+      margin: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+      text-align: center;
+      text-transform: uppercase;
+      font-size: clamp(16px, 1.4vw + 6px, 24px);
+      font-weight: 800;
+      letter-spacing: clamp(0.5px, 0.12vw + 0.4px, 2.5px);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    /* Top-left login pill: compact oblong (999px), ellipsis for long emails. */
+    .app-header .user-badge {
+      grid-column: 1;
+      justify-self: start;
+      min-width: 0;
+      max-width: 100%;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .app-header .user-badge strong { color: var(--text-muted); }
+    [data-theme="obsidian"] .app-header .user-badge { background: rgba(15, 23, 42, 0.72); border-color: rgba(59, 130, 246, 0.35); }
+    [data-theme="crimson"] .app-header .user-badge { background: rgba(15, 23, 42, 0.72); border-color: rgba(239, 68, 68, 0.35); }
+    .app-header .theme-selector {
+      grid-column: 3;
+      justify-self: end;
+      flex: 0 0 auto;
+      min-width: 0;
+      white-space: nowrap;
+    }
+    /* Medium widths: back to flex rows. The title takes row 1 on its own, the
+       pill and the theme controls share row 2, so no part can collide. */
+    @media (max-width: 960px) {
+      .app-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        row-gap: 12px;
+      }
+      .app-header h1 {
+        order: 1;
+        flex: 1 1 100%;
+        font-size: clamp(18px, 3.4vw, 22px);
+      }
+      .app-header .user-badge { order: 2; max-width: min(260px, 55vw); }
+      .app-header .theme-selector { order: 3; flex-wrap: wrap; justify-content: flex-end; }
+    }
+    /* Small screens: one centered column (title, pill, controls). */
+    @media (max-width: 600px) {
+      .app-header {
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      .app-header h1 {
+        order: 1;
+        flex: 0 0 auto;
+        width: 100%;
+        font-size: clamp(16px, 5vw, 22px);
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
+      .app-header .user-badge { order: 2; max-width: 100%; }
+      .app-header .theme-selector { order: 3; flex-wrap: wrap; justify-content: center; white-space: normal; }
+      .theme-label { display: none; }
+    }
+
+    /* ==========================================
+       THEME SELECTOR STYLES
+       ========================================== */
+    .theme-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0;
+      padding: 4px 0;
+    }
+    .theme-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .theme-options {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    /* Theme swatches: perfect circles (v3: 14 x 14 px, split dark themes). */
+    .theme-circle {
+      width: 14px;
+      height: 14px;
+      min-width: 14px;
+      min-height: 14px;
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--card-border);
+      box-sizing: border-box;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+    .theme-circle:hover {
+      transform: scale(1.2);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .theme-circle:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--focus-glow);
+    }
+    .theme-circle.active {
+      border-color: var(--text-main);
+      box-shadow: 0 0 0 2px var(--focus-glow), 0 2px 8px rgba(0, 0, 0, 0.2);
+      transform: scale(1.15);
+    }
+    /* Theme circle colors */
+    .theme-circle[data-theme="nordic"] {
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.15), inset 0 0 0 1px rgba(37, 99, 235, 0.2);
+    }
+    /* Split swatches: the gradient sits directly on the button. */
+    .theme-circle[data-theme="obsidian"] {
+      border-radius: 50%;
+      overflow: hidden;
+      padding: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #0f172a 50%, #3b82f6 50%, #3b82f6 100%);
+      box-shadow: 0 1px 4px rgba(59, 130, 246, 0.4);
+    }
+    .theme-circle[data-theme="crimson"] {
+      border-radius: 50%;
+      overflow: hidden;
+      padding: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #0f172a 50%, #ef4444 50%, #ef4444 100%);
+      box-shadow: 0 1px 4px rgba(239, 68, 68, 0.4);
+    }
+    [data-theme="obsidian"] .theme-circle[data-theme="nordic"] {
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(99, 102, 241, 0.3);
+    }
+    [data-theme="crimson"] .theme-circle[data-theme="nordic"] {
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(239, 68, 68, 0.3);
+    }
+
+    /* Field labels inside the item rows. On a wide screen the table header
+       names each column, so these stay hidden. */
+    .field-label {
+      display: none;
+    }
+    .replacement-label {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .app { padding: 12px; }
+      .container { padding: 16px; }
+      .form-row { flex-direction: column; gap: 12px; }
+      .tabs { flex-direction: column; }
+      #itemsTable, #itemsTable tbody, #itemsTable tr, #itemsTable td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      #itemsTable thead { display: none; }
+      #itemsTable tr {
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      #itemsTable td { border: none; padding: 6px 0; }
+      #itemsTable input[type="text"] { width: 100% !important; box-sizing: border-box; }
+      /* The stacked rows need a name above every input. */
+      .field-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+      }
+      #itemsTable td.replacement-col {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0 2px 0;
+      }
+      #itemsTable td.replacement-col input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        flex: none;
+      }
+      .replacement-label {
+        display: inline;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-main);
+        cursor: pointer;
+      }
+      #itemsTable td.remove-col { width: 100%; text-align: right; }
+      #successBox table { display: block; overflow-x: auto; }
+    }
+    /* ==========================================
+       BARCODE FINDER TAB
+       ========================================== */
+    .tab-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+    .finder-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .finder-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+    .finder-input-wrap input {
+      width: 100%;
+    }
+    .finder-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 20;
+      max-height: 300px;
+      overflow-y: auto;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      box-shadow: var(--card-shadow);
+      display: none;
+    }
+    .finder-option {
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+      color: var(--text-main);
+    }
+    .finder-option:last-child { border-bottom: none; }
+    .finder-option:hover { background: var(--surface-subtle); }
+    .finder-option-desc { font-weight: 600; }
+    .finder-option-meta {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+    .finder-empty {
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .finder-loading {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .finder-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border-subtle);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: finder-spin 0.8s linear infinite;
+    }
+    @keyframes finder-spin {
+      to { transform: rotate(360deg); }
+    }
+    .result-card {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid var(--success-border);
+      border-radius: 6px;
+      background: var(--success-bg);
+    }
+    .result-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--success-text);
+      margin-bottom: 10px;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+    .result-row:last-child { border-bottom: none; }
+    .result-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .result-value {
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+    /* ==========================================
+       ? TUTORIAL BUTTON, SPOTLIGHT TOUR & CLICK LOCK
+       ========================================== */
+    .tutorial-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--badge-border);
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tutorial-btn:hover { border-color: var(--accent); filter: brightness(1.05); }
+    .tutorial-btn:focus { outline: none; box-shadow: 0 0 0 2px var(--focus-glow); }
+
+    /* Click lock during the tour: only the tour card stays interactive */
+    body.tour-active .app,
+    body.tour-active .modal-overlay,
+    body.tour-active .toast-container { pointer-events: none !important; }
+
+    .tour-layer { position: fixed; inset: 0; z-index: 1200; pointer-events: none; }
+    .tour-spot { position: fixed; left: 0; top: 0; width: 0; height: 0; border-radius: 10px;
+      pointer-events: none; z-index: 1201;
+      box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px rgba(255, 255, 255, 0.85), 0 0 0 9999px rgba(15, 23, 42, 0.62);
+      transition: left 0.15s ease, top 0.15s ease, width 0.15s ease, height 0.15s ease; }
+    .tour-card { position: fixed; left: 12px; top: 12px; z-index: 1202;
+      width: min(340px, calc(100vw - 24px)); padding: 16px; border-radius: 12px;
+      background: var(--card-bg); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px); border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow); color: var(--text-main); pointer-events: auto; }
+    .tour-card-head { display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px; }
+    .tour-step { display: inline-block; padding: 3px 9px; border-radius: 999px;
+      background: var(--badge-bg); border: 1px solid var(--badge-border);
+      color: var(--badge-text); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+    .tour-exit { flex: 0 0 auto; width: 28px; height: 28px; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; border: 1px solid var(--border-subtle);
+      background: var(--tab-bg); color: var(--text-muted); font-size: 13px;
+      line-height: 1; cursor: pointer; transition: all 0.2s ease; }
+    .tour-exit:hover { color: var(--text-main); border-color: var(--accent); }
+    .tour-title { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+    .tour-text { font-size: 13px; line-height: 1.5; color: var(--text-muted); margin-bottom: 14px; }
+    .tour-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    /* Temporary sample row shown during a tutorial step */
+    .tour-sample-table .tour-sample-row,
+    .tour-sample-row { pointer-events: none; }
+    .tour-sample-tag { display: inline-block; margin-left: 6px; padding: 1px 6px;
+      border-radius: 999px; background: var(--badge-bg); border: 1px solid var(--badge-border);
+      color: var(--badge-text); font-size: 10px; font-weight: 700; letter-spacing: 0.04em; }
+    .tour-sample-label { display: block; margin-top: 2px; font-size: 11px; color: var(--text-muted); }
+  </style>
+
+</head>
+<body>
+  <div class="app">
+    <div class="app-header">
+      <div class="user-badge" id="userBadge">Logged in as: <strong id="userInfo">Detecting your @shianirish.com account...</strong></div>
+      <h1>ShianIrish Corp Barcode Generator</h1>
+      <div class="theme-selector" id="themeSelector">
+        <span class="theme-label">Select Theme:</span>
+        <div class="theme-options">
+          <button type="button" class="theme-circle" data-theme="nordic" title="Nordic Frosted Glass" aria-label="Nordic Frosted Glass theme"></button>
+          <button type="button" class="theme-circle" data-theme="obsidian" title="Obsidian Dark Glassmorphism" aria-label="Obsidian Dark Glassmorphism theme"></button>
+          <button type="button" class="theme-circle" data-theme="crimson" title="Red Cyber Terminal" aria-label="Red Cyber Terminal theme"></button>
+        </div>
+        <button type="button" class="tutorial-btn" id="tutorialBtn" title="Open the quick tutorial" aria-label="Open tutorial">? Tutorial</button>
+      </div>
+    </div>
+
+    <div class="container">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabRequest" onclick="switchTab('request')">📝 Request Barcodes</button>
+      <button type="button" class="tab-btn" id="tabFinder" onclick="switchTab('finder')">🔍 Barcode Finder</button>
+    </div>
+
+    <div id="requestSection" class="tab-panel">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="purpose">Purpose *</label>
+          <input type="text" id="purpose" placeholder="e.g., NPD - Project Name">
+        </div>
+        <div class="form-group">
+          <label for="category">Product Category *</label>
+          <select id="category" onchange="toggleCustomCategory()">
+            <option value="" disabled selected>Select product category</option>
+            <option value="Air Care">Air Care</option>
+            <option value="Baby Care">Baby Care</option>
+            <option value="Body Care">Body Care</option>
+            <option value="Cosmetics">Cosmetics</option>
+            <option value="Food">Food</option>
+            <option value="Fragrances">Fragrances</option>
+            <option value="Functional Beverage">Functional Beverage</option>
+            <option value="Gift Set">Gift Set</option>
+            <option value="Hair Care">Hair Care</option>
+            <option value="Homeware">Homeware</option>
+            <option value="Intimate Apparel">Intimate Apparel</option>
+            <option value="Laundry Care">Laundry Care</option>
+            <option value="Oral Care">Oral Care</option>
+            <option value="Pet Food">Pet Food</option>
+            <option value="Skin Care">Skin Care</option>
+            <option value="Supplement">Supplement</option>
+            <option value="Surface Care">Surface Care</option>
+            <option value="__CUSTOM__">Custom...</option>
+          </select>
+          <input type="text" id="customCategory" placeholder="Enter custom category" style="display: none; margin-top: 6px;">
+        </div>
+      </div>
+
+      <label>Product Items *</label>
+      <table id="itemsTable">
+        <thead>
+          <tr>
+            <th style="width: 35%;">Product Description</th>
+            <th style="width: 24%;">Product Code (6 digits)</th>
+            <th style="width: 13%;">Replacement?</th>
+            <th style="width: 24%;">Old Code (6 digits)</th>
+            <th class="remove-col"></th>
+          </tr>
+        </thead>
+        <tbody id="itemsBody">
+          <tr>
+            <td><span class="field-label">Product Description</span><input type="text" class="desc-input" placeholder="e.g., SOF & MMMMM ETERNITY 1000ML"></td>
+            <td><span class="field-label">Product Code (6 digits)</span><input type="text" class="code-input" inputmode="numeric" maxlength="6" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6)" placeholder="e.g., 123456"></td>
+            <td class="replacement-col"><input type="checkbox" class="replacement-input" onchange="toggleRowReplacement(this)" aria-label="Replacement"><span class="replacement-label">Replacement?</span></td>
+            <td><span class="field-label">Old Code (6 digits)</span><input type="text" class="old-code-input" inputmode="numeric" maxlength="6" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6)" placeholder="—" disabled></td>
+            <td class="remove-col"><button type="button" class="btn-icon btn-delete-receipt" onclick="removeRow(this)" aria-label="Remove item" title="Remove item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="btn-group plain">
+        <button type="button" class="btn btn-secondary" onclick="addRow()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add Item
+        </button>
+      </div>
+
+      <div id="errorBox" class="alert alert-error"></div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-submit" id="submitBtn" onclick="submitForm()">Generate Barcodes</button>
+        <button type="button" class="btn btn-secondary" id="clearBtn" onclick="clearForm()">Clear Form</button>
+      </div>
+
+      <div id="successBox" class="alert alert-success"></div>
+    </div>
+
+    <div id="finderSection" class="tab-panel" style="display: none;">
+      <p class="tab-note">
+        Search the product catalog by Product Code, Product Barcode, Case Barcode or Product Description.
+      </p>
+
+      <div class="finder-bar">
+        <div class="finder-input-wrap">
+          <input type="text" id="finderInput" placeholder="Type or paste a code, barcode or description" autocomplete="off" oninput="onFinderInputChange()" onkeydown="onFinderInputKeyDown(event)">
+          <div id="finderDropdown" class="finder-dropdown"></div>
+        </div>
+        <button type="button" class="btn btn-submit" id="finderSearchBtn" onclick="submitFinderSearch()">Search</button>
+        <button type="button" class="btn btn-secondary" onclick="refreshFinderCatalog()">Refresh</button>
+      </div>
+
+      <div id="finderError" class="alert alert-error"></div>
+
+      <div id="finderLoading" class="finder-loading" style="display: none;">
+        <span class="finder-spinner"></span>
+        <span>Loading product catalog...</span>
+      </div>
+
+      <div id="finderResult"></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="tour-layer" id="tourLayer" aria-hidden="true" style="display: none;">
+    <div class="tour-spot" id="tourSpot"></div>
+    <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <div class="tour-card-head">
+        <span class="tour-step" id="tourStep"></span>
+        <button type="button" class="tour-exit" id="tourExit" aria-label="Close tutorial" title="Close tutorial">✖</button>
+      </div>
+      <div class="tour-title" id="tourTitle"></div>
+      <div class="tour-text" id="tourText"></div>
+      <div class="tour-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="tourBack">Back</button>
+        <button type="button" class="btn btn-submit btn-sm" id="tourNext">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    google.script.run.withFailureHandler(function(err) {
+      var badge = document.getElementById('userBadge');
+      var info = document.getElementById('userInfo');
+      var msg = "Warning: Could not verify your account (" +
+        ((err && err.message) ? err.message : "server error") + "). Please reload the page.";
+      if (info) { info.innerText = "account check failed"; }
+      if (badge) { badge.title = msg; }
+    }).withSuccessHandler(function(email) {
+      var info = document.getElementById('userInfo');
+      if (info) {
+        info.innerText = email ? email : "Could not detect company email";
+      }
+    }).getActiveUserEmail();
+
+    // Safety net: never leave the pill on "Detecting..." forever
+    setTimeout(function() {
+      var info = document.getElementById('userInfo');
+      if (info && /^Detecting/.test(info.innerText)) {
+        info.innerText = "Still checking your account... reload the page or ask the admin to redeploy the web app.";
+      }
+    }, 15000);
+
+    var currentTab = 'request';
+
+    // Applies a tab change at once (0 ms). Used by the tab buttons and by the tour.
+    function applyTab(tab) {
+      if (tab !== 'request' && tab !== 'finder') { tab = 'request'; }
+      currentTab = tab;
+      document.getElementById('tabRequest').classList.toggle('active', tab === 'request');
+      document.getElementById('tabFinder').classList.toggle('active', tab === 'finder');
+      document.getElementById('requestSection').style.display = (tab === 'request') ? 'block' : 'none';
+      document.getElementById('finderSection').style.display = (tab === 'finder') ? 'block' : 'none';
+      if (tab === 'finder') { loadFinderCatalog(false); }
+    }
+
+    // Manual tab click: the tab change wins and any open tour closes at once.
+    function switchTab(tab) {
+      if (TOUR.open) { closeTour(true); }
+      applyTab(tab);
+    }
+
+    function escapeHtml(value) {
+      return String(value === null || value === undefined ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // ==========================================
+    // BARCODE FINDER TAB (tab 2)
+    // The whole catalog is loaded once, then filtered in the browser.
+    // Matching is an exact case-insensitive substring across the product
+    // code (and its 6-digit padded form), both barcodes and the description.
+    // No fuzzy matching. Read only: no sheet write, no email.
+    // ==========================================
+    var finderCatalog = null;
+    var finderLoading = false;
+    var finderMatches = [];
+
+    function setFinderLoading(on) {
+      document.getElementById('finderLoading').style.display = on ? 'flex' : 'none';
+    }
+
+    function showFinderError(msg) {
+      var box = document.getElementById('finderError');
+      if (msg) {
+        box.innerText = msg;
+        box.style.display = 'block';
+      } else {
+        box.innerText = '';
+        box.style.display = 'none';
+      }
+    }
+
+    function loadFinderCatalog(force) {
+      if (finderLoading) { return; }
+      if (finderCatalog && !force) { return; }
+      finderLoading = true;
+      setFinderLoading(true);
+      showFinderError('');
+      google.script.run
+        .withSuccessHandler(function(response) {
+          finderLoading = false;
+          setFinderLoading(false);
+          finderCatalog = (response && response.products) ? response.products : [];
+          runFinderSearch(false);
+        })
+        .withFailureHandler(function(err) {
+          finderLoading = false;
+          setFinderLoading(false);
+          showFinderError('Could not load the product catalog (' + ((err && err.message) ? err.message : 'server error') + ').');
+        })
+        .getProductCatalogForFinder();
+    }
+
+    function normalizeFinderQuery(text) {
+      return String(text === null || text === undefined ? '' : text).trim().toLowerCase();
+    }
+
+    function padProductCode(value) {
+      var text = String(value === null || value === undefined ? '' : value).trim();
+      if (/^\d{1,6}$/.test(text)) { text = ("000000" + text).slice(-6); }
+      return text;
+    }
+
+    function finderMatchesProduct(product, query) {
+      if (!query) { return false; }
+      var code = String(product.productCode || '').trim().toLowerCase();
+      var codePadded = padProductCode(product.productCode).toLowerCase();
+      var barcode = String(product.productBarcode || '').trim().toLowerCase();
+      var caseBarcode = String(product.caseBarcode || '').trim().toLowerCase();
+      var desc = String(product.productDescription || '').trim().toLowerCase();
+      return code.indexOf(query) > -1 ||
+             codePadded.indexOf(query) > -1 ||
+             barcode.indexOf(query) > -1 ||
+             caseBarcode.indexOf(query) > -1 ||
+             desc.indexOf(query) > -1;
+    }
+
+    function filterFinderCatalog(query) {
+      var list = [];
+      if (!finderCatalog || !query) { return list; }
+      for (var i = 0; i < finderCatalog.length; i++) {
+        if (finderMatchesProduct(finderCatalog[i], query)) { list.push(finderCatalog[i]); }
+      }
+      return list;
+    }
+
+    function isExactFinderMatch(product, query) {
+      if (!query) { return false; }
+      var code = String(product.productCode || '').trim().toLowerCase();
+      var codePadded = padProductCode(product.productCode).toLowerCase();
+      var barcode = String(product.productBarcode || '').trim().toLowerCase();
+      var caseBarcode = String(product.caseBarcode || '').trim().toLowerCase();
+      return query === code || query === codePadded || query === barcode || query === caseBarcode;
+    }
+
+    function findExactFinderMatch(list, query) {
+      for (var i = 0; i < list.length; i++) {
+        if (isExactFinderMatch(list[i], query)) { return list[i]; }
+      }
+      return null;
+    }
+
+    function hideFinderDropdown() {
+      var box = document.getElementById('finderDropdown');
+      box.innerHTML = '';
+      box.style.display = 'none';
+    }
+
+    function renderFinderDropdown(list, query) {
+      var box = document.getElementById('finderDropdown');
+      if (!query) {
+        hideFinderDropdown();
+        return;
+      }
+      if (!list.length) {
+        box.innerHTML = '<div class="finder-empty">No matching product found</div>';
+        box.style.display = 'block';
+        return;
+      }
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        html += '<div class="finder-option" onclick="selectFinderProduct(' + i + ')">' +
+                  '<div class="finder-option-desc">' + escapeHtml(p.productDescription || '(No description)') + '</div>' +
+                  '<div class="finder-option-meta">' + escapeHtml(p.productCode || '—') + ' · ' +
+                    escapeHtml(p.productBarcode || '—') + ' · ' + escapeHtml(p.caseBarcode || '—') + '</div>' +
+                '</div>';
+      }
+      box.innerHTML = html;
+      box.style.display = 'block';
+    }
+
+    function clearFinderResult() {
+      var box = document.getElementById('finderResult');
+      box.innerHTML = '';
+      tourSampleGuard(box);
+    }
+
+    function finderResultRow(label, value, mono) {
+      return '<div class="result-row">' +
+               '<span class="result-label">' + escapeHtml(label) + '</span>' +
+               '<span class="result-value' + (mono ? ' mono' : '') + '">' + escapeHtml(value || '—') + '</span>' +
+             '</div>';
+    }
+
+    function renderFinderCard(product) {
+      var box = document.getElementById('finderResult');
+      if (TOUR.open && TOUR.sampleKind === 'finder') { clearTourSample(); }
+      if (!product) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = '<div class="result-card">' +
+                        '<div class="result-title">Product found</div>' +
+                        finderResultRow('Product Description', product.productDescription) +
+                        finderResultRow('Category', product.category) +
+                        finderResultRow('Product Code', product.productCode, true) +
+                        finderResultRow('Product Barcode', product.productBarcode, true) +
+                        finderResultRow('Case Barcode', product.caseBarcode, true) +
+                      '</div>';
+    }
+
+    function selectFinderProduct(index) {
+      if (!finderMatches[index]) { return; }
+      hideFinderDropdown();
+      renderFinderCard(finderMatches[index]);
+    }
+
+    // Typing or pasting: clear any old card at once, then refresh the dropdown.
+    function onFinderInputChange() {
+      clearFinderResult();
+      showFinderError('');
+      if (!finderCatalog) {
+        hideFinderDropdown();
+        loadFinderCatalog(false);
+        return;
+      }
+      runFinderSearch(false);
+    }
+
+    function runFinderSearch(fromButton) {
+      var query = normalizeFinderQuery(document.getElementById('finderInput').value);
+      clearFinderResult();
+      if (!query) {
+        finderMatches = [];
+        hideFinderDropdown();
+        return;
+      }
+      if (!finderCatalog) {
+        if (fromButton) { loadFinderCatalog(false); }
+        return;
+      }
+      finderMatches = filterFinderCatalog(query);
+      if (!fromButton) {
+        renderFinderDropdown(finderMatches, query);
+        return;
+      }
+      // Search button or Enter.
+      if (!finderMatches.length) {
+        renderFinderDropdown(finderMatches, query);
+        return;
+      }
+      var exact = findExactFinderMatch(finderMatches, query);
+      if (finderMatches.length === 1 || exact) {
+        hideFinderDropdown();
+        renderFinderCard(exact || finderMatches[0]);
+        return;
+      }
+      renderFinderDropdown(finderMatches, query);
+    }
+
+    function submitFinderSearch() {
+      if (finderLoading) { return; }
+      runFinderSearch(true);
+    }
+
+    function refreshFinderCatalog() {
+      clearFinderResult();
+      hideFinderDropdown();
+      finderMatches = [];
+      loadFinderCatalog(true);
+    }
+
+    function onFinderInputKeyDown(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        submitFinderSearch();
+      }
+    }
+
+    // Per-row replacement switch:    // Per-row replacement switch: unchecked rows keep the Old Code field locked and empty.
+    function toggleRowReplacement(checkbox) {
+      var row = checkbox.parentNode.parentNode;
+      var oldInput = row.querySelector('.old-code-input');
+      if (!oldInput) return;
+      if (checkbox.checked) {
+        oldInput.disabled = false;
+        oldInput.placeholder = 'e.g., 654321';
+        oldInput.focus();
+      } else {
+        oldInput.value = '';
+        oldInput.disabled = true;
+        oldInput.placeholder = '—';
+        oldInput.style.borderColor = '';
+      }
+    }
+
+    function toggleCustomCategory() {
+      var categorySelect = document.getElementById('category');
+      var customInput = document.getElementById('customCategory');
+      if (categorySelect.value === '__CUSTOM__') {
+        customInput.style.display = 'block';
+        customInput.focus();
+      } else {
+        customInput.style.display = 'none';
+        customInput.value = '';
+      }
+    }
+
+    function addRow() {
+      var tbody = document.getElementById('itemsBody');
+      var row = document.createElement('tr');
+      row.innerHTML =
+        '<td><span class="field-label">Product Description</span><input type="text" class="desc-input" placeholder="Product Description"></td>' +
+        '<td><span class="field-label">Product Code (6 digits)</span><input type="text" class="code-input" inputmode="numeric" maxlength="6" oninput="this.value = this.value.replace(/\\D/g, \'\').slice(0, 6)" placeholder="6-digit code"></td>' +
+        '<td class="replacement-col"><input type="checkbox" class="replacement-input" onchange="toggleRowReplacement(this)" aria-label="Replacement"><span class="replacement-label">Replacement?</span></td>' +
+        '<td><span class="field-label">Old Code (6 digits)</span><input type="text" class="old-code-input" inputmode="numeric" maxlength="6" oninput="this.value = this.value.replace(/\\D/g, \'\').slice(0, 6)" placeholder="—" disabled></td>' +
+        '<td class="remove-col"><button type="button" class="btn-icon btn-delete-receipt" onclick="removeRow(this)" aria-label="Remove item" title="Remove item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td>';
+      tbody.appendChild(row);
+    }
+
+    function clearForm() {
+      document.getElementById('purpose').value = '';
+
+      var categorySelect = document.getElementById('category');
+      categorySelect.value = '';
+
+      var customInput = document.getElementById('customCategory');
+      customInput.value = '';
+      customInput.style.display = 'none';
+
+      document.getElementById('errorBox').style.display = 'none';
+      document.getElementById('successBox').style.display = 'none';
+
+      // Back to one empty item row.
+      var tbody = document.getElementById('itemsBody');
+      tbody.innerHTML = '';
+      addRow();
+
+      document.getElementById('purpose').focus();
+    }
+
+    function removeRow(btn) {
+      var tbody = document.getElementById('itemsBody');
+      if (tbody.rows.length > 1) {
+        btn.parentNode.parentNode.remove();
+        document.getElementById('errorBox').style.display = 'none';
+      } else {
+        showError("You must have at least one item row.");
+      }
+    }
+
+    function submitForm() {
+      var errorBox = document.getElementById('errorBox');
+      var successBox = document.getElementById('successBox');
+      var submitBtn = document.getElementById('submitBtn');
+
+      errorBox.style.display = 'none';
+      successBox.style.display = 'none';
+
+      var purpose = document.getElementById('purpose').value.trim();
+      var categorySelect = document.getElementById('category');
+      var category = categorySelect.value.trim();
+
+      // Handle custom category
+      if (category === '__CUSTOM__') {
+        category = document.getElementById('customCategory').value.trim();
+        if (!category) {
+          showError("Please enter a custom category.");
+          return;
+        }
+      }
+
+      var replacementInputs = document.querySelectorAll('.replacement-input');
+      var anyReplacement = false;
+
+      if (!purpose || !category) {
+        showError("Please enter Purpose and select a Product Category.");
+        return;
+      }
+
+      var descInputs = document.querySelectorAll('.desc-input');
+      var codeInputs = document.querySelectorAll('.code-input');
+      var oldCodeInputs = document.querySelectorAll('.old-code-input');
+      var items = [];
+      var seenDescs = [];
+      var seenCodes = [];
+
+      for (var i = 0; i < descInputs.length; i++) {
+        var desc = descInputs[i].value.trim();
+        var code = codeInputs[i].value.trim();
+        var rowIsReplacement = replacementInputs[i] ? replacementInputs[i].checked : false;
+        var oldCode = rowIsReplacement ? oldCodeInputs[i].value.trim() : "";
+        if (rowIsReplacement) { anyReplacement = true; }
+
+        if (!desc || !code) {
+          showError("Item " + (i + 1) + ": Please fill out both Description and Product Code.");
+          return;
+        }
+        if (!/^\d{6}$/.test(code)) {
+          showError("Item " + (i + 1) + ": Product Code \"" + code + "\" must be exactly 6 numbers.");
+          return;
+        }
+        if (rowIsReplacement) {
+          if (!/^\d{6}$/.test(oldCode)) {
+            showError("Item " + (i + 1) + ": Please enter a valid 6-digit Old Product Code.");
+            return;
+          }
+          if (oldCode === code) {
+            showError("Item " + (i + 1) + ": New Product Code and Old Product Code cannot be identical.");
+            return;
+          }
+        }
+        if (seenDescs.indexOf(desc.toLowerCase()) > -1) {
+          showError("Duplicate Description found: \"" + desc + "\".");
+          return;
+        }
+        if (seenCodes.indexOf(code) > -1) {
+          showError("Duplicate Product Code found: \"" + code + "\".");
+          return;
+        }
+
+        seenDescs.push(desc.toLowerCase());
+        seenCodes.push(code);
+        items.push({ description: desc, code: code, oldCode: oldCode, replacement: rowIsReplacement });
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Generating Barcodes...";
+
+      google.script.run
+        .withSuccessHandler(function(response) {
+          submitBtn.disabled = false;
+          submitBtn.innerText = "Generate Barcodes";
+
+          // Server returns { results, emailSent, ... } (older deployments returned a plain array)
+          var results = Array.isArray(response) ? response : ((response && response.results) || []);
+          var emailSent = Array.isArray(response) ? true : !(response && response.emailSent === false);
+
+          var html = "";
+          if (emailSent) {
+            html += "<strong>Success! Your barcodes have been generated and emailed to you:</strong>";
+          } else {
+            html += "<strong>Your barcodes were generated and saved, but the confirmation email could not be sent.</strong> " +
+                    "Please copy the details below. Do not submit this request again.";
+          }
+
+          html += "<table style='background:#fff; margin-top:10px;'><thead><tr>" +
+                  "<th>Description</th><th>Product Code</th>" + (anyReplacement ? "<th>Old Code</th>" : "") +
+                  "<th>Product Barcode</th><th>Case Barcode</th>" +
+                  "</tr></thead><tbody>";
+
+          results.forEach(function(item) {
+            html += "<tr><td>" + escapeHtml(item.description) + "</td><td>" + escapeHtml(item.code) + "</td>" +
+                    (anyReplacement ? "<td>" + escapeHtml(item.oldCode && item.oldCode !== "N/A" ? item.oldCode : "—") + "</td>" : "") +
+                    "<td class='mono'>" + escapeHtml(item.prodBarcode) + "</td><td class='mono'>" + escapeHtml(item.caseBarcode) + "</td></tr>";
+          });
+          html += "</tbody></table>";
+
+          successBox.innerHTML = html;
+          successBox.style.display = 'block';
+        })
+        .withFailureHandler(function(err) {
+          submitBtn.disabled = false;
+          submitBtn.innerText = "Generate Barcodes";
+          showError(err.message);
+        })
+        .processBarcodeRequest({
+          purpose: purpose,
+          category: category,
+          isReplacement: anyReplacement,
+          items: items
+        });
+    }
+
+    function showError(msg) {
+      var errorBox = document.getElementById('errorBox');
+      errorBox.innerText = msg;
+      errorBox.style.display = 'block';
+    }
+
+    var themes = ['nordic', 'obsidian', 'crimson'];
+    // The first theme (nordic, the white dot) is always the default.
+    // No random start and no saved theme, so every load and refresh
+    // begins on the light theme.
+    var defaultTheme = themes[0];
+    document.documentElement.setAttribute('data-theme', defaultTheme);
+    updateActiveThemeCircle(defaultTheme);
+
+    // Theme selector click handlers
+    document.querySelectorAll('.theme-circle').forEach(function(circle) {
+      circle.addEventListener('click', function() {
+        var theme = this.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', theme);
+        updateActiveThemeCircle(theme);
+      });
+    });
+
+    function updateActiveThemeCircle(activeTheme) {
+      document.querySelectorAll('.theme-circle').forEach(function(circle) {
+        circle.classList.toggle('active', circle.getAttribute('data-theme') === activeTheme);
+      });
+    }
+
+    // ==========================================
+    // INTERACTIVE SPOTLIGHT TUTORIAL (opt-in only)
+    // Opens from the ? Tutorial button. It never starts at page load.
+    // Sample rows use a fixed DOM-only id (SAMPLE-001) and never call
+    // google.script.run, never write to the sheet and never send email.
+    // ==========================================
+    var SAMPLE_TOUR_ID = 'SAMPLE-001';
+    var SAMPLE_PRODUCT_CODE = '000001';
+    var SAMPLE_PRODUCT_BARCODE = '4803740000011';
+    var SAMPLE_CASE_BARCODE = '14803740000018';
+
+    var TOUR_TABS = [
+      {
+        tab: 'request',
+        label: 'Request Barcodes',
+        steps: [
+          {
+            title: 'Header, theme & tutorial',
+            target: '.app-header',
+            text: 'Your email shows at the top left. Use the three theme dots to change the look, and open this tutorial again any time with ? Tutorial.'
+          },
+          {
+            title: 'Fill the product rows',
+            target: function() {
+              return document.getElementById(SAMPLE_TOUR_ID) || document.querySelector('#itemsBody tr');
+            },
+            text: 'Type a Product Description and a 6-digit Product Code. Tick Replacement? on a row to unlock its Old Code field.',
+            sample: 'request'
+          },
+          {
+            title: 'Submit your request',
+            target: '#requestSection .btn-group:not(.plain)',
+            text: 'Click Generate Barcodes to submit your items. Your generated barcodes will be sent directly to your email—please check your inbox.'
+          }
+        ]
+      },
+      {
+        tab: 'finder',
+        label: 'Barcode Finder',
+        steps: [
+          {
+            title: 'Search the catalog',
+            target: '#finderSection .finder-bar',
+            text: 'Type a Product Code, EAN-13, ITF-14 or description. Pick a match from the live list or press Search.'
+          },
+          {
+            title: 'Read the result card',
+            target: function() {
+              return document.getElementById(SAMPLE_TOUR_ID) ||
+                     document.querySelector('#finderResult .result-card') ||
+                     document.getElementById('finderResult');
+            },
+            text: 'One card shows the product description, category, product code, EAN-13 and ITF-14 barcodes.',
+            sample: 'finder'
+          }
+        ]
+      }
+    ];
+
+    var TOUR = {
+      open: false,
+      tab: '',
+      step: 0,
+      savedTab: '',
+      sampleHost: '',
+      sampleSaved: null,
+      sampleKind: '',
+      sampleHtml: '',
+      raf: 0
+    };
+
+    function tourAvailableTabs() {
+      return TOUR_TABS;
+    }
+
+    function tourGroupFor(tabName) {
+      for (var i = 0; i < TOUR_TABS.length; i++) {
+        if (TOUR_TABS[i].tab === tabName) { return TOUR_TABS[i]; }
+      }
+      return null;
+    }
+
+    function tourGroupIndex(group) {
+      var tabs = tourAvailableTabs();
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i] === group) { return i; }
+      }
+      return -1;
+    }
+
+    // Spotlight fallback: the active panel itself. The panels have no heading
+    // of their own (the tab bar names them), so the panel box is the target.
+    function tourPanelFallback(tabName) {
+      return document.getElementById(tabName === 'finder' ? 'finderSection' : 'requestSection');
+    }
+
+    function resolveTourTarget(step) {
+      var el = null;
+      if (typeof step.target === 'function') {
+        try { el = step.target(); } catch (e) { el = null; }
+      } else {
+        try { el = document.querySelector(step.target); } catch (e2) { el = null; }
+      }
+      if (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width >= 8 && r.height >= 8) { return el; }
+      }
+      return tourPanelFallback(TOUR.tab) || el;
+    }
+
+    function startTour(tabName) {
+      if (TOUR.open) { closeTour(); return; }
+      var tabs = tourAvailableTabs();
+      var wanted = tabName || currentTab;
+      var group = tourGroupFor(wanted) || tabs[0];
+      if (!group) { return; }
+      TOUR.savedTab = currentTab;
+      TOUR.open = true;
+      TOUR.tab = group.tab;
+      TOUR.step = 0;
+      if (currentTab !== group.tab) { applyTab(group.tab); }
+      renderTourStep();
+    }
+
+    function renderTourStep() {
+      var layer = document.getElementById('tourLayer');
+      var spot = document.getElementById('tourSpot');
+      if (!layer || !spot) { return; }
+      clearTourSample();
+
+      var group = tourGroupFor(TOUR.tab) || tourAvailableTabs()[0];
+      if (!group) { closeTour(); return; }
+      if (TOUR.step < 0) { TOUR.step = 0; }
+      if (TOUR.step > group.steps.length - 1) { TOUR.step = group.steps.length - 1; }
+      var step = group.steps[TOUR.step];
+
+      document.body.classList.add('tour-active');
+      layer.style.display = 'block';
+      layer.setAttribute('aria-hidden', 'false');
+
+      document.getElementById('tourStep').innerText =
+        'Step ' + (TOUR.step + 1) + ' of ' + group.steps.length + ' • ' + group.label;
+      document.getElementById('tourTitle').innerText = step.title;
+      document.getElementById('tourText').innerText = step.text;
+
+      var backBtn = document.getElementById('tourBack');
+      backBtn.style.display = (TOUR.step === 0) ? 'none' : 'inline-flex';
+      backBtn.disabled = (TOUR.step === 0);
+
+      var tabs = tourAvailableTabs();
+      var nextLabel = 'Next';
+      if (TOUR.step === group.steps.length - 1) {
+        var nextGroup = tabs[tourGroupIndex(group) + 1];
+        nextLabel = nextGroup ? 'Continue to Next Tab ->' : 'Finish';
+      }
+      document.getElementById('tourNext').innerText = nextLabel;
+
+      if (step.sample) { injectTourSample(step.sample); }
+
+      positionTour();
+      if (TOUR.raf) { cancelAnimationFrame(TOUR.raf); }
+      TOUR.raf = requestAnimationFrame(function() {
+        TOUR.raf = 0;
+        if (TOUR.open) { positionTour(); }
+      });
+    }
+
+    function positionTour() {
+      if (!TOUR.open) { return; }
+      var group = tourGroupFor(TOUR.tab);
+      if (!group) { return; }
+      var step = group.steps[TOUR.step];
+      var target = resolveTourTarget(step);
+      var card = document.getElementById('tourCard');
+      var spot = document.getElementById('tourSpot');
+      if (!card || !spot) { return; }
+
+      var vw = window.innerWidth || document.documentElement.clientWidth;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var margin = 12;
+      var gap = 14;
+      var rect = target ? target.getBoundingClientRect()
+        : { left: margin, top: margin, right: margin, bottom: margin, width: 0, height: 0 };
+
+      spot.style.left = Math.max(0, rect.left - 2) + 'px';
+      spot.style.top = Math.max(0, rect.top - 2) + 'px';
+      spot.style.width = Math.max(0, rect.width + 4) + 'px';
+      spot.style.height = Math.max(0, rect.height + 4) + 'px';
+
+      var cardW = card.offsetWidth || 340;
+      var cardH = card.offsetHeight || 180;
+      var left = margin;
+      var top = margin;
+
+      if (rect.bottom + gap + cardH <= vh - margin) {
+        left = rect.left;
+        top = rect.bottom + gap;
+      } else if (rect.top - gap - cardH >= margin) {
+        left = rect.left;
+        top = rect.top - gap - cardH;
+      } else if (rect.right + gap + cardW <= vw - margin) {
+        left = rect.right + gap;
+        top = rect.top;
+      } else {
+        left = rect.left - gap - cardW;
+        top = rect.top;
+      }
+
+      left = Math.max(margin, Math.min(left, vw - cardW - margin));
+      top = Math.max(margin, Math.min(top, vh - cardH - margin));
+      card.style.left = left + 'px';
+      card.style.top = top + 'px';
+    }
+
+    function nextTourStep() {
+      if (!TOUR.open) { return; }
+      var group = tourGroupFor(TOUR.tab);
+      if (!group) { closeTour(); return; }
+      if (TOUR.step < group.steps.length - 1) {
+        TOUR.step++;
+        renderTourStep();
+        return;
+      }
+      var tabs = tourAvailableTabs();
+      var nextGroup = tabs[tourGroupIndex(group) + 1];
+      if (nextGroup) {
+        applyTab(nextGroup.tab);
+        TOUR.tab = nextGroup.tab;
+        TOUR.step = 0;
+        renderTourStep();
+        return;
+      }
+      closeTour();
+    }
+
+    function backTourStep() {
+      if (!TOUR.open || TOUR.step <= 0) { return; }
+      TOUR.step--;
+      renderTourStep();
+    }
+
+    // Instant exit (0 ms). keepTab = true means the user already picked a tab.
+    function closeTour(keepTab) {
+      clearTourSample();
+      document.body.classList.remove('tour-active');
+      TOUR.open = false;
+      TOUR.step = 0;
+      TOUR.tab = '';
+      if (TOUR.raf) {
+        cancelAnimationFrame(TOUR.raf);
+        TOUR.raf = 0;
+      }
+      var layer = document.getElementById('tourLayer');
+      var spot = document.getElementById('tourSpot');
+      if (layer) {
+        layer.style.display = 'none';
+        layer.setAttribute('aria-hidden', 'true');
+      }
+      if (spot) {
+        spot.style.width = '0px';
+        spot.style.height = '0px';
+      }
+      var savedTab = TOUR.savedTab;
+      TOUR.savedTab = '';
+      if (!keepTab && savedTab && savedTab !== currentTab) {
+        applyTab(savedTab);
+      }
+    }
+
+    function sampleTagHtml() {
+      return '<span class="tour-sample-tag">SAMPLE</span>';
+    }
+
+    function buildSampleRequestRowHtml() {
+      return '<tr class="tour-sample-row tour-sample-table" id="' + SAMPLE_TOUR_ID + '">' +
+               '<td><span class="field-label">Product Description</span><div>Sample Product 100ML ' + sampleTagHtml() + '<span class="tour-sample-label">Sample row — not a real request</span></div></td>' +
+               '<td><span class="field-label">Product Code (6 digits)</span><div class="mono">' + SAMPLE_PRODUCT_CODE + '</div></td>' +
+               '<td class="replacement-col"><input type="checkbox" disabled aria-label="Sample replacement"><span class="replacement-label">Replacement?</span></td>' +
+               '<td><span class="field-label">Old Code (6 digits)</span><div>—</div></td>' +
+               '<td class="remove-col"><button type="button" class="btn-icon btn-delete-receipt" disabled aria-label="Sample remove" title="Sample remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td>' +
+             '</tr>';
+    }
+
+    function buildSampleResultHtml() {
+      return '<div class="result-card tour-sample-row" id="' + SAMPLE_TOUR_ID + '">' +
+               '<div class="result-title">Product found ' + sampleTagHtml() + '<span class="tour-sample-label">Sample result — not a real product</span></div>' +
+               '<div class="result-row"><span class="result-label">Product Description</span><span class="result-value">Sample Product 100ML</span></div>' +
+               '<div class="result-row"><span class="result-label">Category</span><span class="result-value">Sample Category</span></div>' +
+               '<div class="result-row"><span class="result-label">Product Code</span><span class="result-value mono">' + SAMPLE_PRODUCT_CODE + '</span></div>' +
+               '<div class="result-row"><span class="result-label">Product Barcode</span><span class="result-value mono">' + SAMPLE_PRODUCT_BARCODE + '</span></div>' +
+               '<div class="result-row"><span class="result-label">Case Barcode</span><span class="result-value mono">' + SAMPLE_CASE_BARCODE + '</span></div>' +
+             '</div>';
+    }
+
+    // DOM-only sample. Never enters the form data, the sheet or email.
+    function injectTourSample(kind) {
+      clearTourSample();
+      var hostId = (kind === 'finder') ? 'finderResult' : 'itemsBody';
+      var host = document.getElementById(hostId);
+      if (!host) { return; }
+      if (kind === 'finder' && host.querySelector('.result-card')) { return; }
+      var html = (kind === 'finder') ? buildSampleResultHtml() : buildSampleRequestRowHtml();
+      TOUR.sampleHost = hostId;
+      TOUR.sampleKind = kind;
+      TOUR.sampleSaved = host.innerHTML;
+      TOUR.sampleHtml = html;
+      host.innerHTML = TOUR.sampleSaved + html;
+    }
+
+    function clearTourSample() {
+      if (TOUR.sampleHost) {
+        var host = document.getElementById(TOUR.sampleHost);
+        if (host && TOUR.sampleSaved !== null) {
+          host.innerHTML = TOUR.sampleSaved;
+        }
+      }
+      TOUR.sampleHost = '';
+      TOUR.sampleKind = '';
+      TOUR.sampleSaved = null;
+      TOUR.sampleHtml = '';
+    }
+
+    // Keeps the sample across a repaint of the host; real rows clear it.
+    function tourSampleGuard(el) {
+      if (!el || !TOUR.open) { return; }
+      if (TOUR.sampleKind === 'finder' && TOUR.sampleHost === el.id && TOUR.sampleHtml) {
+        el.innerHTML = (TOUR.sampleSaved || '') + TOUR.sampleHtml;
+      }
+    }
+
+    function initTutorial() {
+      var btn = document.getElementById('tutorialBtn');
+      if (btn) {
+        btn.addEventListener('click', function() {
+          if (TOUR.open) { closeTour(); } else { startTour(); }
+        });
+      }
+      var exitBtn = document.getElementById('tourExit');
+      if (exitBtn) { exitBtn.addEventListener('click', function() { closeTour(); }); }
+      var nextBtn = document.getElementById('tourNext');
+      if (nextBtn) { nextBtn.addEventListener('click', nextTourStep); }
+      var backBtn = document.getElementById('tourBack');
+      if (backBtn) { backBtn.addEventListener('click', backTourStep); }
+
+      document.addEventListener('keydown', function(event) {
+        if (!TOUR.open) { return; }
+        var key = event.key || '';
+        if (key === 'Escape' || key === 'Esc' || event.keyCode === 27) {
+          event.preventDefault();
+          closeTour();
+        }
+      });
+      window.addEventListener('resize', function() {
+        if (TOUR.open) { positionTour(); }
+      });
+      window.addEventListener('scroll', function() {
+        if (TOUR.open) { positionTour(); }
+      }, true);
+    }
+
+    initTutorial();
+  </script>
+</body>
+</html>
